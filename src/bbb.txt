@@ -1,0 +1,38 @@
+#include<stdio.h>
+#include<stdlib.h>
+typedef struct node{
+    int data;
+    struct node* lchild;
+    struct node* rchild;
+}bitnode,*bitree;
+bitnode* Create_bitree()
+{
+    char ch;
+    bitree root;
+    scanf("%c",&ch);
+    if(ch=='#')
+    root=NULL;
+    else{
+        root=(bitree*)malloc(sizeof(bitnode));
+        root->data=ch;
+        root->lchild=Creat_bitree();
+        root->rchild=Creat_bitree();
+    }
+    return root;
+}
+void Preorder(bitree root)
+{
+    if(root){
+        printf("%c",root->data);
+        Preorder(root->lchild);
+        Preorde(root->rchild);
+    }
+}
+int main()
+{
+    bitree root;
+    printf("请输入先序遍历二叉树序列：");
+    root=Create_bitree();
+    printf("\n先序遍历如下");
+    Preorder(root);
+}
